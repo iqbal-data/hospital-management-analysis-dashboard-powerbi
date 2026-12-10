@@ -1,321 +1,310 @@
-# 🏥 Hospital Analysis Dashboard | Power BI
+# 🏥 Hospital Analysis Dashboard (Power BI)
 
-> An interactive, six-page Power BI dashboard that turns raw hospital records (patients, doctors, beds, billing, pharmacy and staff) into clear answers for hospital management.
+> An interactive, six-page Power BI report that tracks patients, doctors, hospital capacity, pharmacy stock and finances in one place, so hospital managers can see what is happening and where to act.
 
 ![Power BI](https://img.shields.io/badge/Tool-Power%20BI-F2C811?logo=powerbi&logoColor=black)
 ![DAX](https://img.shields.io/badge/Language-DAX-blue)
 ![Power Query](https://img.shields.io/badge/ETL-Power%20Query-green)
-![Domain](https://img.shields.io/badge/Domain-Healthcare-red)
+![Status](https://img.shields.io/badge/Status-Complete-brightgreen)
 
-<!-- Add a screenshot of your Home page here -->
-![Dashboard Preview](images/home.png)
+<!-- Add a screenshot of your Home or Overview page here -->
+<!-- ![Dashboard Preview](images/overview.png) -->
 
 ---
 
-## 📖 Introduction
+## 📌 Introduction
 
-Hospitals generate data every minute, from admissions and surgeries to medicine dispensing and bills. When that data sits in separate spreadsheets, it is hard to see how the hospital is really performing.
+Hospitals generate data in many separate places: admissions, appointments, billing, pharmacy, beds and staff. When that data lives in separate spreadsheets, it is hard to answer simple questions such as *"How many patients are still admitted?"*, *"Where does our revenue come from?"* or *"Which medicines are running low?"*
 
-This project brings eight Excel data sources into one **star-style data model** and presents them in a **six-page, navigable Power BI dashboard**:
+This project brings those sources together into one **Power BI data model** and presents them in a clean, click-through dashboard. It has a **Home** navigation page and five analysis pages: **Overview, Patient, Doctor, Hospital and Finance**.
 
-| Page | Purpose |
-|------|---------|
-| 🏠 **Home** | Landing page with navigation buttons to every section |
-| 📊 **Overview** | Hospital-wide KPIs: patients, discharges, satisfaction, billing, beds, medicine |
-| 🧑‍🤝‍🧑 **Patient** | Drill into a single patient's profile, diagnosis, doctor, bill and medicines |
-| 👨‍⚕️ **Doctor** | Doctor profile, fees, salary, availability and an interactive commission estimator |
-| 🛏️ **Hospital** | Bed and room occupancy, surgery schedule, age groups and lab test results |
-| 💰 **Finance** | Revenue by charge type, medicine sales vs. stock, supplier view, staff and salary summary |
-
-**Why it matters:** hospital managers can spot bed pressure, stock risks, revenue drivers and patient-experience trends in seconds instead of hours.
+**Why it matters:** a manager can move from a high-level summary to a single patient's profile in a few clicks, and can spot capacity, revenue and stock problems early.
 
 ---
 
 ## 📂 Dataset File
 
-The dashboard is built from **eight Excel files** (each with a single sheet named `Sheet1`):
+| Item | Location |
+|---|---|
+| Power BI report | `Hospital_Analysis_Dashboard.pbix` (root of this repository) |
+| Raw data (Excel) | `/data` folder (see list below) |
 
-| File | Description |
-|------|-------------|
-| `patient_info.xlsx` | Patient, doctor, room/bed, department, satisfaction and surgery details |
-| `appointments.xlsx` | Appointment schedule, status, diagnosis, fees and payment method |
-| `bills.xlsx` | Itemised bills per patient by charge type |
-| `patient_tests.xlsx` | Lab tests, results and amounts |
-| `medicine_patient.xlsx` | Medicines dispensed to each patient (quantity and date) |
-| `medical_stock_info.xlsx` | Medicine stock, prices, suppliers and expiry dates |
-| `Beds_Info.xlsx` | Beds by room type and availability |
-| `Staff.xlsx` | Non-doctor staff: role, department, salary and shift |
+The report loads **8 Excel workbooks** through Power Query:
 
-📁 **Where to find them:** `data/` folder in this repository *(add your Excel files here)*.
+`patient_info.xlsx` · `appointments.xlsx` · `bills.xlsx` · `medical_stock_info.xlsx` · `medicine_patient.xlsx` · `patient_tests.xlsx` · `Beds_Info.xlsx` · `Staff.xlsx`
 
-> ⚠️ **Note:** The original Power Query connections point to `E:\` on my machine. See [How to Download and Use Project](#-how-to-download-and-use-project) to re-point them in under a minute.
+> **Note:** the data is a sample/synthetic hospital dataset (admissions from **May 2023 to October 2023**), used for learning and portfolio purposes. It contains no real patient information.
 
 ---
 
 ## ❓ Question To Solve
 
-> **"How is the hospital performing across patient care, capacity, doctors, pharmacy and finance, and where should management act first?"**
+> **How can a hospital monitor patient flow, doctor performance, bed capacity, pharmacy stock and revenue in one dashboard, and what actions should management take based on the numbers?**
 
-This breaks down into practical sub-questions:
+Sub-questions answered by the dashboard:
 
-1. How many patients are admitted vs. discharged, and how satisfied are they?
-2. Are beds and rooms being used efficiently?
-3. Which charges drive hospital revenue?
-4. Is medicine stock keeping pace with demand?
-5. How do doctors contribute to revenue, and what could their commission look like?
-6. Which age groups and departments see the most patients?
+- How many patients are admitted vs. discharged, and how satisfied are they?
+- Which charge types and payment methods generate the most revenue?
+- How are beds used across General, Private and ICU rooms?
+- Which medicines are selling faster than stock can cover?
+- How much commission does a doctor earn at different bill values and rates?
 
 ---
 
-## 🛠️ Skills Used or Tools Used
+## 🛠️ Skills Used / Tools Used
 
-**Tools**
-- **Power BI Desktop**: report design, visuals, navigation and bookmarks
-- **Power Query (M)**: importing and cleaning the Excel sources
-- **DAX**: KPI measures, calculated tables and conditional logic
-- **Microsoft Excel**: source data
-
-**Skills demonstrated**
-- Data cleaning and type transformation
-- Data modelling (one-to-many relationships, a dedicated Calendar table)
-- DAX measures (`CALCULATE`, `DISTINCTCOUNT`, `DIVIDE`, `SELECTEDVALUE`, `VAR/RETURN`)
-- **What-if parameters** (`GENERATESERIES`) for the commission estimator
-- Interactive design: page navigator, **bookmarks** (filter panel show/hide), advanced slicers
-- Conditional icons driven by DAX (✅ / ❌ for test and surgery status)
-- Star-rating visual built with `REPT(UNICHAR())`
-- Custom dashboard backgrounds and consistent UI layout
-- Business storytelling and insight writing
+| Category | Details |
+|---|---|
+| **BI Tool** | Microsoft Power BI Desktop |
+| **ETL** | Power Query (Excel connectors, type detection, promoted headers) |
+| **Data Modelling** | Star-style relationships, calculated tables, calendar table |
+| **DAX** | `CALCULATE`, `DIVIDE`, `DISTINCTCOUNT`, `SELECTEDVALUE`, `SWITCH`, `VAR/RETURN`, `GENERATESERIES`, `SUMMARIZE`, `CALENDARAUTO` |
+| **Visual Design** | Custom page backgrounds, page navigator, bookmarks, action buttons, conditional icons, slicers, gauge, donut, area, stacked and clustered charts |
+| **Analysis** | KPI design, trend analysis, segmentation (age, department, charge type), what-if analysis |
+| **Source Format** | Excel (`.xlsx`) |
 
 ---
 
 ## 🗃️ Dataset Contains
 
-The model contains **8 business tables** plus date helper tables.
+| Table | Rows | What it holds |
+|---|---:|---|
+| `patient info` | 30 | Patient demographics, status, admission/discharge dates, assigned doctor, room, surgery details, satisfaction rating & feedback |
+| `appointment` | 35 | Appointment date/time, reason, diagnosis, fees, payment method, status |
+| `bills` | 210 lines (30 bills) | Charge type (Surgery, Room, Test, Fees, Medicine, Other, Discount), value, payment method/status |
+| `medical stock info` | 15 | Medicine name, category, supplier, cost/unit price, stock quantity, reorder level, expiry date |
+| `medicine patient` | 517 | Medicine quantities dispensed to patients, by date |
+| `patient test` | 30 | Test status, result (Normal/Abnormal), amount, notes |
+| `bed info` | 13 | Room type (General, Private, ICU), bed count, occupied/available status |
+| `staff` | 20 | Role (Nurse, Ward Boy), shift, salary, joining date, department |
+| `Calender` | calculated | Date table with month, day and month-year columns |
+| `Estimate Patient Amount`, `Estimate Commission Rate` | calculated | What-if parameters for the commission calculator |
 
-| Table | Rows | Key columns |
-|-------|-----:|-------------|
-| `patient info` | 30 | `patient_id`, name, gender, age, blood group, admission/discharge date, status, doctor, room, bed, department, satisfaction rating & feedback, surgery details |
-| `appointment` | 35 | `appointment_id`, `patient_id`, `doctor_id`, date, time, status, reason, diagnosis, fees, payment method |
-| `bills` | 210 | `bill_id`, `patient_id`, `Charge_Type` (Surgery, Room, Test, Medicine, Fees, Other, Discount), `Value`, payment status/method |
-| `patient test` | 30 | test id, `patient_id`, test/result date, status, result (Normal/Abnormal), amount |
-| `medicine patient` | 517 | `patient_id`, `medicine_id`, `qty`, `date` |
-| `medical stock info` | 15 | `medicine_id`, name, category, supplier, cost/unit price, `stock_qty`, reorder level, expiry date |
-| `bed info` | 17 | `room_id`, `room_type` (General / Private / ICU), `beds`, `status` |
-| `staff` | 20 | `staff_id`, name, department, role, salary, shift |
-| `Calender` | auto | Date, Month, Month-Yr, Day (generated with DAX) |
+**Data types:** text (IDs, names, status), integers (age, quantity, salary), decimals (cost price), dates (admission, discharge, appointment, expiry).
 
-**Data period:** May 2023 – October 2023.
-**Relationships:** `appointment`, `bills`, `medicine patient` and `patient test` link to `patient info` on `patient_id`, and `medicine patient` links to `medical stock info` on `medicine_id`.
+**Model relationships:** `appointment`, `bills`, `medicine patient`, `patient test` → `patient info` (many-to-one on `patient_id`); `medicine patient` → `medical stock info` (on `medicine_id`); `patient info` ↔ `bed info` (on room id).
 
 ---
 
-## 🎯 KPI Headline
+## 📊 KPI Headline
 
-| KPI | Value | How it is calculated |
-|-----|------:|----------------------|
-| 👥 **Total Patients** | **30** | `DISTINCTCOUNT(patient_id)` |
-| ✅ **Discharged Patients** | **22** | Patient Count where status = *Discharged* |
-| 📈 **Discharged %** | **73.3%** | Discharged ÷ all patients |
-| 🛌 **Currently Admitted** | **8** | Patient Count where status = *Admitted* |
-| ⭐ **Patient Satisfaction** | **4.16 / 5** | Average of 19 submitted ratings |
-| 🗓️ **Appointments** | **35** | 30 completed + 5 scheduled |
-| 💵 **Total Bill Amount** | **713,805** | Sum of bill values less the discount lines |
-| 🩺 **Doctor Fees** | **24,300** | Bill value where charge type = *Fees* |
-| 💊 **Medicine Units Sold** | **3,928** | `SUM(qty)` |
-| 📦 **Medicine Stock on Hand** | **4,030** | `SUM(stock_qty)` |
-| 🛏️ **Bed Occupancy** | **36%** (9 of 25) | Occupied beds ÷ total beds |
-| 👨‍⚕️ **Doctors / Staff** | **15 / 20** | Distinct doctors, staff headcount |
-
-*(Currency is shown as recorded in the source data.)*
+| KPI | Value |
+|---|---:|
+| 👥 Total Patients | **30** |
+| 🛏️ Admitted / Discharged | **8 / 22** |
+| ✅ Discharge Rate | **73.3%** |
+| ⭐ Average Satisfaction Rating | **4.16 / 5** (19 rated patients) |
+| 💰 Total Bill Amount (net of discounts) | **700,505** |
+| 🩺 Doctor Fees Billed | **24,300** |
+| 💼 Doctor Commission (10% of bills) | **70,051** |
+| 💊 Medicine Units Sold / In Stock | **3,928 / 4,030** |
+| 🏨 Beds Occupied | **9 of 25 (36%)** |
+| 📅 Appointments (Completed / Scheduled) | **30 / 5** |
+| 🧪 Tests Completed (Abnormal results) | **30 (26 abnormal)** |
+| 👩‍⚕️ Doctors / Staff | **15 / 20** |
 
 ---
 
 ## 🔍 Analysis
 
 **1. Data preparation (Power Query)**
-- Connected 8 Excel workbooks and promoted headers.
-- Set correct data types (text, whole number, date, time, decimal).
-- Kept `patient info` as a single wide table that already joins doctor, room, department, satisfaction and surgery details.
+- Connected eight Excel workbooks, promoted headers and set correct data types.
+- Built a `department` table from `staff` and a dedicated `Calender` date table.
 
 **2. Data modelling**
-- Built many-to-one relationships from the transaction tables to `patient info` and from `medicine patient` to `medical stock info`.
-- Created a `Calender` table with `CALENDARAUTO()` and added Month, Month-Yr and Day columns.
-- Added helper columns such as **age group** (18–30, 31–45, 46–60, 60+) and **discharge month**.
+- Linked every transaction table to `patient info` through `patient_id`, and medicines to stock through `medicine_id`.
 
-**3. DAX measure layer** (stored in a `Key_Measure` table)
-- Patient KPIs: `Patient Count`, `Discharged patient`, `Discharged %`, `Admited Status`
-- Finance KPIs: `Total Bill Amount`, `Doctor Fees`, `Doctor Commission Amount`
-- Pharmacy KPIs: `Total Medicine Sale QTY`, `Total Stock QTY`
-- Visual helpers: star rating, status icons (`Check Icon` / `Image`)
+**3. Calculations (DAX)**
+- Created a central `Key_Measure` table holding all measures, for example:
+
+```DAX
+Total Bill Amount =
+VAR gross = CALCULATE ( SUM ( bills[Value] ), bills[Charge_Type] <> "Discount" )
+VAR disc  = CALCULATE ( SUM ( bills[Value] ), bills[Charge_Type] = "Discount" )
+RETURN gross - disc
+
+Discharged % =
+VAR allpatient = CALCULATE ( [Patient Count], ALL ( 'patient info'[patient_status] ) )
+RETURN DIVIDE ( [Discharged patient], allpatient )
+
+Estimated Commission =
+VAR amt  = MAX ( 'Estimate Patient Amount'[Estimate Patient Amount] )
+VAR rate = MAX ( 'Estimate Commission Rate'[Estimate Commission Rate] )
+RETURN amt * DIVIDE ( rate, 100 )
+```
+
+- Added calculated columns: `age category` (Under 18 / 18-30 / 31-45 / 46-60 / 60+), `bed status`, `room type`, and status icons (✔ for *Completed*) that use image URLs.
 
 **4. Dashboard design**
-- Custom background for each page, a navigation hub on the Home page and a page navigator on every other page.
-- Patient and Doctor pages use **bookmarks** to open and close filter panels.
-- The Doctor page includes **what-if sliders** (patient spend and commission rate) feeding a gauge against a target.
+- Six pages with custom backgrounds, a page navigator, bookmarks for the profile panel, and slicers for patient, doctor, month and date.
 
-**5. Insight generation**
-- Compared each KPI across time, department, room type, age group and charge type, then wrote the findings below.
+| Page | Purpose |
+|---|---|
+| 🏠 **Home** | Navigation hub with a short description of each page |
+| 📈 **Overview** | Hospital-wide KPIs: patients, discharge %, beds, stock vs. sales, bills by charge type, patient status |
+| 🧑‍🤝‍🧑 **Patient** | Single-patient profile: doctor, diagnosis, bed, ratings, bill, medicines used |
+| 👨‍⚕️ **Doctor** | Doctor profile, salary, fees, commission and an interactive **Commission Calculator** |
+| 🏨 **Hospital** | Age groups, bed availability by room type, surgery and test schedules |
+| 💵 **Finance** | Bills, staff salaries, medicine stock vs. sales by medicine and supplier, monthly trends |
 
 ---
 
-## 📊 Every KPI Depth Explained and Insights
+## 📖 Every KPI Depth Explained and Insights
 
-### 1️⃣ Patient Volume and Discharge Rate
-- **What it shows:** how many patients the hospital treated and how many have left.
-- **Result:** 30 patients, of whom 22 are discharged (**73.3%**) and 8 are still admitted.
-- **Insight:** Discharges are fairly steady month to month (3 to 5 per month between May and October), so there is no sign of a discharge bottleneck. The average stay is about **8 days** (range 4 to 10).
+### 1. Patient Count and Discharge %
+- **Definition:** distinct patients; discharged patients ÷ all patients.
+- **Result:** 30 patients, 22 discharged (**73.3%**), 8 still admitted.
+- **Insight:** the average stay of discharged patients is about **7.9 days** (range 4 to 10 days). Patients are split evenly by gender (15 / 15), and most are aged **31 to 60** (23 of 30). There are no patients under 18.
 
-### 2️⃣ Patient Demographics
-- **What it shows:** age and gender mix of patients.
-- **Result:** 15 male and 15 female patients; ages 28–64 (average ≈ 46).
-- **Insight:** **31–45 is the largest age group (13 patients, 43%)**, followed by 46–60 (10 patients). Only 3 patients are under 30. Services should be tuned for working-age adults and the early 50s and 60s.
+### 2. Patient Satisfaction Rating
+- **Definition:** average of `satisfaction_rating` (1 to 5), shown as a star rating.
+- **Result:** **4.16 / 5** from 19 rated patients. No one scored below 3 (3★ = 4 patients, 4★ = 8, 5★ = 7).
+- **Insight:** the lowest ratings came from Gastroenterology (2), Nephrology (1) and Urology (1). Three discharged patients (P027, P028, P030) have no rating, so feedback coverage is incomplete.
 
-### 3️⃣ Patient Satisfaction
-- **What it shows:** star rating and written feedback per patient.
-- **Result:** average **4.16 out of 5** from 19 ratings (7 five-star, 8 four-star, 4 three-star, none lower).
-- **Insight:** Praise centres on attentive doctors and successful surgeries. The lower scores mention **long waiting time, unclear communication and missing recovery information**. These are service-process issues, not clinical ones.
-
-### 4️⃣ Billing and Revenue Mix
-- **What it shows:** where hospital income comes from, by charge type.
-- **Result (charge lines before discount):**
+### 3. Total Bill Amount (Revenue)
+- **Definition:** all charges excluding discounts, minus discounts.
+- **Result:** gross billing **713,805**, discounts **13,300**, net **700,505**. Average bill per patient is about **23,350**, but the median is only **8,818**, so a few large bills pull the average up.
+- **Insight by charge type (share of gross billing):**
 
 | Charge Type | Amount | Share |
-|-------------|-------:|------:|
+|---|---:|---:|
 | Surgery | 430,000 | 60.2% |
 | Room | 174,000 | 24.4% |
 | Test | 52,000 | 7.3% |
 | Other | 28,000 | 3.9% |
 | Doctor Fees | 24,300 | 3.4% |
 | Medicine | 5,505 | 0.8% |
-| *Discounts given* | *13,300* | *1.9% of charges* |
 
-- **Insight:** **Surgery and room charges make up about 85% of revenue.** The average bill is ~23,800 but the median is only ~8,900, so a small number of high-value surgical patients drive the totals. All 210 bill lines are marked *Paid*, and payments are spread evenly across Insurance (11 patients), Cash (10) and Credit Card (9).
+- Surgery and room charges together make up **about 85%** of billing. Surgery revenue comes from only **9 bills** with a surgery value.
+- By payment method (net): **Insurance 57.5%**, Credit Card 29.3%, Cash 13.2%.
+- By age group, patients aged **46 to 60** have an average bill of about **56,983**, versus under 9,000 for every other age group.
+- Top departments by billing: **Urology (122,650)**, **Oncology (90,130)**, **Orthopedics (87,460)**.
 
-### 5️⃣ Bed and Room Occupancy
-- **What it shows:** how much of the hospital's capacity is in use.
-- **Result:** 9 of 25 beds occupied (**36%**).
-- **Insight:** Occupancy is very uneven. **All 4 Private beds are occupied (100%)**, General is at 5 of 17 (29%) and **ICU has 4 beds with none occupied**. Private rooms are the capacity constraint while general capacity has room to spare.
+### 4. Doctor Fees, Commission and the Commission Calculator
+- **Definition:** `Doctor Fees` = sum of bills with charge type *Fees*; `Doctor Commission Amount` = Total Bill Amount × 10%; the calculator lets users pick any patient amount and commission rate (0 to 100%).
+- **Result:** 15 doctors with an average salary of **138,333** (range 115,000 to 160,000). 12 are *Available* and 3 are *On Leave*.
+- **Insight:** at a 10% commission, the current net billing implies about **70,051** in total commission. The calculator makes it easy to test other rates before changing a policy.
 
-### 6️⃣ Medicine Sales vs. Stock
-- **What it shows:** pharmacy demand compared with stock levels, by medicine, supplier and month.
-- **Result:** 3,928 units sold against 4,030 in stock. Top sellers: **Ranitidine (312), Diazepam (300), Salbutamol (291)**.
-- **Insight:** For **8 of 15 medicines, units sold exceed the stock currently recorded**, led by **Insulin (253 sold vs. 100 in stock)**, Diazepam, Ceftriaxone and Salbutamol. These are the first items to review for reorder. At the other end, Paracetamol and Ibuprofen have the largest buffers. Sales peak on **Thursdays and Wednesdays** and are lowest on Fridays and Tuesdays. June was the busiest month (839 units).
+### 5. Bed Occupancy
+- **Definition:** occupied beds ÷ total beds from `bed info`.
+- **Result:** 25 beds in total, **9 occupied (36%)**.
 
-### 7️⃣ Doctors and Commission Estimator
-- **What it shows:** doctor profile, availability, fees and an interactive commission calculator.
-- **Result:** 15 doctors across 15 specialisations, average experience of about 10 years, with doctor commission set at **10%** of the total bill (≈ 71,380 on the full bill amount).
-- **Insight:** **3 of the 15 doctors are currently on leave** and they are linked to 5 patient records, so cover planning matters. Dr. Anita Patel handled the most patients (3). The what-if sliders let a user test different patient spend and commission rates without changing the model.
+| Room Type | Beds | Occupied |
+|---|---:|---:|
+| General | 17 | 5 (29%) |
+| Private | 4 | 4 (100%) |
+| ICU | 4 | 0 (0%) |
 
-### 8️⃣ Surgeries and Lab Tests
-- **What it shows:** surgery appointment status and test results with ✅/❌ icons.
-- **Result:** all 30 surgery appointments and all 30 lab tests are *Completed*. Of the test results, **26 (87%) are Abnormal** and 4 are Normal.
-- **Insight:** The high share of abnormal results suggests tests are being ordered for patients with confirmed clinical concerns. The 5 remaining scheduled appointments (25–27 Oct 2023) all belong to patients already in the system.
+- **Insight:** Private rooms are fully used while General beds have spare capacity and no ICU bed is in use.
 
-### 9️⃣ Staff and Workforce
-- **What it shows:** headcount, roles, shifts and salaries.
-- **Result:** 20 support staff (15 nurses, 5 ward boys) across 10 departments; average salary ≈ 39,700.
-- **Insight:** Half the staff work the **morning shift (10)**, with 5 each on evening and night, so coverage is heaviest in the morning.
+### 6. Medicine Stock vs. Sales
+- **Definition:** `Total Stock QTY` (sum of `stock_qty`) compared with `Total Medicine Sale QTY` (sum of dispensed `qty`).
+- **Result:** 4,030 units in stock, 3,928 units dispensed across 517 dispensing records (May to Oct 2023). Monthly dispensing peaked in **June 2023 (839 units)**.
+- **Insight:** for **8 of 15 medicines**, dispensed quantity is higher than the stock recorded. The biggest gaps are **Insulin (253 dispensed vs. 100 in stock)**, **Diazepam (300 vs. 150)** and **Ceftriaxone (200 vs. 120)**. Paracetamol, Ibuprofen and Omeprazole have the most unused stock.
+
+### 7. Appointments and Tests
+- **Result:** 35 appointments (30 completed, 5 scheduled follow-ups with fees still *Pending*). All 30 lab tests are completed, with **26 abnormal** and 4 normal results.
+- **Insight:** the high share of abnormal results suggests the dataset reflects a sicker, admitted patient group, so follow-up care planning matters.
+
+### 8. Staff and Salary
+- **Result:** 20 staff (15 nurses, 5 ward boys), total salary **794,000**. Nurses average **44,133** and ward boys **26,400**. Shifts: 10 morning, 5 evening, 5 night.
+- **Insight:** half of the staff work the morning shift, so evening and night cover is thinner.
 
 ---
 
 ## 💡 Key Insights
 
-1. **Surgery and room charges generate ~85% of revenue.** Protecting surgical capacity is the biggest financial lever.
-2. **Private rooms are fully occupied while ICU and General beds are under-used.** Capacity is mismatched with demand.
-3. **Eight of fifteen medicines sold more units than current stock levels**, with Insulin the most extreme. This is a stock-out risk.
-4. **Satisfaction is strong (4.16/5)**, and the weak spots are waiting time and communication, not treatment quality.
-5. **73% of patients are discharged**, with a steady monthly flow and an average stay of about 8 days.
-6. **Patients aged 31–60 make up about 77% of the patient base.**
-7. **Three doctors on leave** can create coverage gaps for the patients assigned to them.
-8. **87% of lab results are abnormal**, which points to high clinical need among the tested patients.
+1. **Surgery drives the business.** 60% of billing comes from surgery, and only 9 bills carry a surgery value.
+2. **Insurance is the main payer** at 57.5% of net revenue, so delays in insurance settlement would affect cash flow quickly.
+3. **Patients aged 46 to 60 generate the highest bills** (about 7× the other age groups' average).
+4. **Private rooms are at 100% occupancy**, while ICU and many General beds are free.
+5. **Eight medicines are dispensed faster than the recorded stock**, including critical ones like Insulin and Ceftriaxone.
+6. **Patient satisfaction is healthy (4.16 / 5)**, but 3 discharged patients were never rated.
+7. **73% of patients are already discharged**, with a stable average stay of about 8 days.
 
 ---
 
 ## 🧗 Challenges Faced
 
-- **A very wide source table.** `patient info` holds 50+ columns (doctor, room, department, satisfaction, surgery). I had to plan measures carefully so counts such as doctors or patients are not duplicated.
-- **Relationship design.** The room-to-bed link is many-to-many, so I had to control filter direction to avoid ambiguous results.
-- **Charge-type logic.** All billing sits in one `Value` column split by `Charge_Type`, so fees, discounts and totals required conditional `CALCULATE` measures.
-- **Inconsistent and empty data.** Some columns had blank values, inconsistent labels (for example *Occupied* vs. *Occuppied*), a payment value of `0`, and unused empty columns in the staff file. These were handled with helper columns and filters.
-- **Date handling.** The sources have many date fields, so I created a dedicated Calendar table and Month-Yr sorting for clean trends.
-- **Dynamic visuals.** Building DAX-driven status icons, star ratings and a what-if commission gauge took experimentation.
-- **User experience.** Fitting six data-heavy pages into a clean, consistent layout with working navigation and bookmark panels took several design iterations.
-- **Small sample size.** With 30 patients, results are illustrative and should not be treated as statistically conclusive.
+- **Flat, denormalised patient table.** Doctor, room, department, surgery and satisfaction details are all stored in `patient info`. This repeats doctor salary on every patient row, so a simple sum counts it more than once (4,135,000 as a row sum vs. 2,075,000 for 15 unique doctors). Measures had to be written carefully.
+- **Many-to-many relationship** between `patient info` and `bed info` on the room ID, because room IDs repeat in the bed table.
+- **Calculated columns that depend on blanks** (`room type`, `bed status`) were hard to get right when most patients had no room assigned.
+- **Zero-value bill lines.** 74 of 210 bill lines have a value of 0 (for example 21 surgery lines), so revenue per charge type had to be checked against the source.
+- **Icons driven by image URLs** for status columns required measure-based logic (`IF Completed → check icon`).
+- **Building a dynamic commission calculator** with `GENERATESERIES` (0 to 100% and 100 to 100,000) and `SELECTEDVALUE`.
+- **Auto date/time tables** created many hidden date tables, increasing model size.
+- **Hard-coded file paths** (`E:\...`) in Power Query made the file harder to share and refresh on another computer.
 
 ---
 
 ## ✅ Recommendations to Improve
 
-1. **Rebalance bed capacity.** Private rooms run at 100% while ICU sits empty. Review the room mix or introduce a waitlist and an upgrade or transfer policy.
-2. **Set automatic reorder alerts.** Add a "stock vs. reorder level" indicator and raise urgent orders for Insulin, Diazepam, Ceftriaxone and Salbutamol.
-3. **Track medicine expiry.** Add an expiry-date alert so short-dated stock is used first.
-4. **Cut waiting time and improve communication.** Use feedback themes to introduce appointment slotting, clearer discharge instructions and post-surgery recovery guides.
-5. **Plan doctor cover.** Show on-leave doctors on the scheduling view and assign backups for their patients.
-6. **Grow beyond surgery dependence.** Surgery is 60% of billing. Promote diagnostics, preventive check-ups and outpatient packages to diversify income.
-7. **Target the 31–60 age group** with check-up and chronic-care programmes.
-8. **Add time to the finance data.** Adding a bill date would enable monthly revenue trends and forecasting.
-9. **Extend the model.** Add wait time, readmission rate and cost-per-patient KPIs, and refresh the report on a schedule with live data.
+**For the hospital**
+1. **Reorder stock for high-demand medicines** (Insulin, Diazepam, Ceftriaxone, Salbutamol, Atorvastatin) and set automatic alerts when stock falls below the reorder level.
+2. **Reduce idle stock** of slow movers such as Paracetamol and Ibuprofen to free up cash and avoid expiry.
+3. **Plan Private-room capacity.** With 100% occupancy, consider converting some free General beds or adding Private rooms.
+4. **Review ICU utilisation.** Four ICU beds are free, so check whether demand is genuinely low or patients are being routed elsewhere.
+5. **Diversify revenue.** Because surgery is 60% of billing, grow outpatient services, diagnostics and preventive packages.
+6. **Strengthen insurance follow-up** with faster claim processing and tracking of pending claims.
+7. **Target the 46 to 60 age group** with health check-up and chronic-care programmes.
+8. **Collect a rating from every discharged patient** with an automatic feedback reminder, and review low scores in Gastroenterology, Nephrology and Urology.
+9. **Balance staff shifts.** Add evening and night nurses, since 50% of staff are on the morning shift.
+10. **Set a clear discount policy.** Discounts total 13,300 (1.9%); keep tracking them by department.
+
+**For the dashboard**
+- Add a proper relationship between the `Calender` table and the date columns, then add month-over-month trend lines.
+- Add alert cards (low stock, high occupancy, unrated discharges).
+- Add tooltips and drill-through pages for departments and doctors.
 
 ---
 
 ## 🏁 Conclusion
 
-This dashboard shows how scattered hospital spreadsheets can become a single decision-support tool. Across 30 patients and six months of activity, the analysis highlights a **well-rated hospital (4.16/5) with a healthy discharge rate (73%)**, but also three clear action areas: **a private-bed capacity squeeze, medicine stock that lags demand, and a revenue base concentrated in surgery**.
+This project turns eight separate hospital spreadsheets into one connected, interactive story. The dashboard shows a hospital with **good patient satisfaction (4.16/5)** and **steady discharges (73%)**, but with clear risks: **revenue concentrated in surgery and insurance**, **Private rooms at full capacity**, and **medicine stock that does not keep up with demand**.
 
-Beyond the findings, the project demonstrates end-to-end analytics skills: **data cleaning, modelling, DAX, interactive design and business storytelling**. The same approach scales directly to larger, real-world hospital datasets.
+By acting on the recommendations (restocking, capacity planning, revenue diversification and better feedback collection), management can improve both patient care and financial resilience. The project also demonstrates end-to-end BI skills: data cleaning, modelling, DAX, KPI design and storytelling.
 
 ---
 
-## 🚀 How to Download and Use Project
+## ⬇️ How to Download and Use Project
 
-### Prerequisites
-- **Power BI Desktop** (free, Windows): [Download here](https://powerbi.microsoft.com/desktop/)
-- An internet connection (patient/doctor photos and some icons load from online image links)
+1. **Clone or download** this repository
 
-### Steps
-
-1. **Clone or download the repository**
    ```bash
    git clone https://github.com/<your-username>/<your-repo-name>.git
    ```
+
    Or click **Code → Download ZIP** on GitHub and extract it.
 
-2. **Open the project folder** and locate:
-   - `Hospital_Analysis_Dashboard.pbix`
-   - `data/` (the 8 Excel files)
+2. **Install Power BI Desktop** (free) from the [Microsoft Store](https://www.microsoft.com/store/apps/9NTXR16HNW1T) or the Power BI website. Use a **recent version**, because this file was saved with a late-2026 release and older versions may not open it.
 
-3. **Open the dashboard** by double-clicking `Hospital_Analysis_Dashboard.pbix` in Power BI Desktop.
+3. **Open** `Hospital_Analysis_Dashboard.pbix` by double-clicking it.
 
-4. **Re-point the data source** (needed because the files were originally loaded from `E:\`):
+4. **Point the data to your folder** (the original file reads from `E:\`):
    - Go to **Home → Transform data → Data source settings**.
-   - Select each Excel path and click **Change Source…**.
-   - Browse to the matching file inside the `data/` folder.
-   - Click **Close & Apply**.
+   - Select each Excel source and click **Change Source…**.
+   - Browse to the matching file in the `/data` folder and click **OK**.
 
-5. **Refresh** the report with **Home → Refresh**.
+5. Click **Close & Apply**, then **Refresh**.
 
-6. **Explore.** Start on the **Home** page and use the navigation buttons to move between Overview, Patient, Doctor, Hospital and Finance. Use the slicers, the filter-panel buttons and the commission sliders to interact.
+6. **Explore the report.** Start on the **Home** page and use the page navigator, slicers (patient, doctor, month) and the **Commission Calculator** on the Doctor page.
 
-### Suggested repository structure
-```
-📁 hospital-analysis-dashboard
- ├── 📄 README.md
- ├── 📊 Hospital_Analysis_Dashboard.pbix
- ├── 📁 data/        (8 Excel source files)
- └── 📁 images/      (dashboard screenshots)
-```
+> 💡 **Tip:** if you only want to look at the dashboard, you can view the screenshots in the `/images` folder without installing anything.
 
 ---
 
-## 👋 About Me
+## 👤 About Me
 
-Hi, I'm **[Your Name]**, an aspiring **Data Analyst** who enjoys turning raw data into clear stories and useful decisions. I work with **Power BI, SQL, Excel and Python**, and I'm especially interested in healthcare analytics and dashboard design.
+Hi, I'm **[Your Name]**, an aspiring **Data Analyst** who enjoys turning raw data into clear, useful stories.
 
-*(Edit this paragraph with your education, experience and the kind of role you are looking for.)*
+- 🛠️ **Skills:** Power BI, DAX, Power Query, SQL, Excel, Python *(edit to match your skills)*
+- 🎯 **Interests:** healthcare analytics, business intelligence, dashboard design
+- 🌱 **Currently:** building portfolio projects and looking for a Data Analyst opportunity
 
 📫 **Let's connect**
-- 💼 LinkedIn: [your-linkedin-url](https://www.linkedin.com/in/your-profile)
-- 🐙 GitHub: [your-github-username](https://github.com/your-username)
-- 📧 Email: your.email@example.com
 
-⭐ *If you found this project helpful, please give the repository a star!*
+- LinkedIn: [your-linkedin-url]
+- GitHub: [your-github-url]
+- Email: [your-email]
+
+⭐ If you found this project useful, please give the repository a star!
