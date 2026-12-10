@@ -1,11 +1,13 @@
-# 🏥 Hospital Analysis Dashboard (Power BI)
-
-> An interactive, six-page Power BI report that tracks patients, doctors, hospital capacity, pharmacy stock and finances in one place, so hospital managers can see what is happening and where to act.
+# 🏥 Hospital Analysis Dashboard
 
 ![Power BI](https://img.shields.io/badge/Tool-Power%20BI-F2C811?logo=powerbi&logoColor=black)
 ![DAX](https://img.shields.io/badge/Language-DAX-blue)
 ![Power Query](https://img.shields.io/badge/ETL-Power%20Query-green)
 ![Status](https://img.shields.io/badge/Status-Complete-brightgreen)
+
+> An interactive, six-page Power BI report that tracks patients, doctors, hospital capacity, pharmacy stock and finances in one place, so hospital managers can see what is happening and where to act.
+
+
 
 <!-- Add a screenshot of your Home or Overview page here -->
 <!-- ![Dashboard Preview](images/overview.png) -->
