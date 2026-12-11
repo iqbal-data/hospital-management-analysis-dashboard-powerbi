@@ -7,8 +7,21 @@
 ![Power Query](https://img.shields.io/badge/ETL-Power%20Query-green)
 ![Status](https://img.shields.io/badge/Status-Complete-brightgreen)
 
-<!-- Add a screenshot of your Home or Overview page here -->
-<!-- ![Dashboard Preview](images/overview.png) -->
+<p align="center">
+  <img src="https://github.com/iqbal-data/hospital-management-analysis-dashboard-powerbi/blob/main/Images/Hospital_Overview.png" width="45%" alt="Overview">
+  &nbsp;&nbsp;
+  <img src="https://github.com/iqbal-data/hospital-management-analysis-dashboard-powerbi/blob/main/Images/Hospital_Patients.png" width="45%" alt="Patient">
+</p>
+
+<p align="center">
+  <img src="https://github.com/iqbal-data/hospital-management-analysis-dashboard-powerbi/blob/main/Images/Hospital_doctor.png" width="45%" alt="Doctor">
+  &nbsp;&nbsp;
+  <img src="https://github.com/iqbal-data/hospital-management-analysis-dashboard-powerbi/blob/main/Images/hospital_hos.png" width="45%" alt="Hospital">
+</p>
+
+<p align="center">
+  <img src="https://github.com/iqbal-data/hospital-management-analysis-dashboard-powerbi/blob/main/Images/hospital_finance.png" width="45%" alt="Finance">
+</p>
 
 ---
 
@@ -26,8 +39,8 @@ This project brings those sources together into one **Power BI data model** and 
 
 | Item | Location |
 |---|---|
-| Power BI report | `Hospital_Analysis_Dashboard.pbix` (root of this repository) |
-| Raw data (Excel) | `/data` folder (see list below) |
+| Power BI report | `Hospital_Analysis_Dashboard.pbix` (Available In repository) |
+| Raw data (Excel) | `/Raw_data` folder (see list below) |
 
 The report loads **8 Excel workbooks** through Power Query:
 
@@ -103,6 +116,10 @@ Sub-questions answered by the dashboard:
 | 🧪 Tests Completed (Abnormal results) | **30 (26 abnormal)** |
 | 👩‍⚕️ Doctors / Staff | **15 / 20** |
 
+<p align="left">
+  <img src="https://github.com/iqbal-data/hospital-management-analysis-dashboard-powerbi/blob/main/Images/core_kpis.png" alt="Bank Loan KPI Summary" width="375">
+</p>
+
 ---
 
 ## 🔍 Analysis
@@ -112,7 +129,10 @@ Sub-questions answered by the dashboard:
 - Built a `department` table from `staff` and a dedicated `Calender` date table.
 
 **2. Data modelling**
-- Linked every transaction table to `patient info` through `patient_id`, and medicines to stock through `medicine_id`.
+- Linked every transaction table to `patient info` through All Necessary Tables.
+  <p align="left">
+  <img src="https://github.com/iqbal-data/hospital-management-analysis-dashboard-powerbi/blob/main/Images/data_modeling.png" alt="Bank Loan KPI Summary" width="375">
+</p>
 
 **3. Calculations (DAX)**
 - Created a central `Key_Measure` table holding all measures, for example:
@@ -152,16 +172,32 @@ RETURN amt * DIVIDE ( rate, 100 )
 ## 📖 Every KPI Depth Explained and Insights
 
 ### 1. Patient Count and Discharge %
+<p align="left">
+  <img src="https://github.com/iqbal-data/hospital-management-analysis-dashboard-powerbi/blob/main/Images/patient_count.png" width="120" alt="Patient Count" />
+  <img src="https://github.com/iqbal-data/hospital-management-analysis-dashboard-powerbi/blob/main/Images/patient_discharge.png" width="220" alt="Discharge Percentage" />
+</p>
+
 - **Definition:** distinct patients; discharged patients ÷ all patients.
 - **Result:** 30 patients, 22 discharged (**73.3%**), 8 still admitted.
 - **Insight:** the average stay of discharged patients is about **7.9 days** (range 4 to 10 days). Patients are split evenly by gender (15 / 15), and most are aged **31 to 60** (23 of 30). There are no patients under 18.
+- For Patient Count and Discharged. **DAX** `DISTINCTCOUNT('patient info'[patient_id])` , `VAR allpatient= CALCULATE([Patient Count],ALL('patient info'[patient_status]))
+RETURN DIVIDE([Discharged patient],allpatient)`
 
 ### 2. Patient Satisfaction Rating
+<p align="left">
+  <img src="https://github.com/iqbal-data/hospital-management-analysis-dashboard-powerbi/blob/main/Images/satisfaction_rating.png" alt="Bank Loan KPI Summary" width="180">
+</p>
+
 - **Definition:** average of `satisfaction_rating` (1 to 5), shown as a star rating.
 - **Result:** **4.16 / 5** from 19 rated patients. No one scored below 3 (3★ = 4 patients, 4★ = 8, 5★ = 7).
 - **Insight:** the lowest ratings came from Gastroenterology (2), Nephrology (1) and Urology (1). Three discharged patients (P027, P028, P030) have no rating, so feedback coverage is incomplete.
+- **DAX** `AVERAGE('patient info'[satisfaction_rating])`
 
 ### 3. Total Bill Amount (Revenue)
+<p align="left">
+  <img src="https://github.com/iqbal-data/hospital-management-analysis-dashboard-powerbi/blob/main/Images/total_bill_amt.png" alt="Bank Loan KPI Summary" width="280">
+</p>
+
 - **Definition:** all charges excluding discounts, minus discounts.
 - **Result:** gross billing **713,805**, discounts **13,300**, net **700,505**. Average bill per patient is about **23,350**, but the median is only **8,818**, so a few large bills pull the average up.
 - **Insight by charge type (share of gross billing):**
@@ -181,11 +217,25 @@ RETURN amt * DIVIDE ( rate, 100 )
 - Top departments by billing: **Urology (122,650)**, **Oncology (90,130)**, **Orthopedics (87,460)**.
 
 ### 4. Doctor Fees, Commission and the Commission Calculator
+<p align="left">
+  <img src="https://github.com/iqbal-data/hospital-management-analysis-dashboard-powerbi/blob/main/Images/doctor_fees.png" width="100" alt="Patient Count" />
+  <img src="https://github.com/iqbal-data/hospital-management-analysis-dashboard-powerbi/blob/main/Images/doctor_commission.png" width="100" alt="Discharge Percentage" />
+   <img src="https://github.com/iqbal-data/hospital-management-analysis-dashboard-powerbi/blob/main/Images/commission_calculator.png" width="255" alt="Discharge Percentage" />
+</p>
+
 - **Definition:** `Doctor Fees` = sum of bills with charge type *Fees*; `Doctor Commission Amount` = Total Bill Amount × 10%; the calculator lets users pick any patient amount and commission rate (0 to 100%).
 - **Result:** 15 doctors with an average salary of **138,333** (range 115,000 to 160,000). 12 are *Available* and 3 are *On Leave*.
 - **Insight:** at a 10% commission, the current net billing implies about **70,051** in total commission. The calculator makes it easy to test other rates before changing a policy.
+- **DAX** `CALCULATE(SUM(bills[Value]),bills[Charge_Type]="fees")` , `[Total Bill Amount]*[Doctor Commission (%)]` ,
+ `VAR amt  = MAX ( 'Estimate Patient Amount'[Estimate Patient Amount] )
+VAR rate = MAX ( 'Estimate Commission Rate'[Estimate Commission Rate] )
+RETURN amt * DIVIDE ( rate, 100 )`
 
 ### 5. Bed Occupancy
+<p align="left">
+  <img src="https://github.com/iqbal-data/hospital-management-analysis-dashboard-powerbi/blob/main/Images/bed_status.png" alt="Bank Loan KPI Summary" width="165">
+</p>
+
 - **Definition:** occupied beds ÷ total beds from `bed info`.
 - **Result:** 25 beds in total, **9 occupied (36%)**.
 
