@@ -347,6 +347,15 @@ By acting on the recommendations (restocking, capacity planning, revenue diversi
 
 > 💡 **Tip:** if you only want to look at the dashboard, you can view the screenshots in the `/images` folder without installing anything.
 
+### Repository structure
+```
+
+├── images/                    # Dashboard screenshots
+├── Raw_data/                  # Dashboard Tables and data
+├── Customer Analytics.pbix    # Dataset, data model, pivot tables, and dashboards
+└── README.md                  # Project documentation
+```
+
 ---
 
 ## 👋 About Me
