@@ -248,18 +248,37 @@ RETURN amt * DIVIDE ( rate, 100 )`
 - **Insight:** Private rooms are fully used while General beds have spare capacity and no ICU bed is in use.
 
 ### 6. Medicine Stock vs. Sales
-- **Definition:** `Total Stock QTY` (sum of `stock_qty`) compared with `Total Medicine Sale QTY` (sum of dispensed `qty`).
+<p align="left">
+  <img src="https://github.com/iqbal-data/hospital-management-analysis-dashboard-powerbi/blob/main/Images/stock_vs_sale.png" alt="Bank Loan KPI Summary" width="195">
+</p>
+
+- **Definition:** `Total Stock QTY` ( **DAX** `SUM('medical stock info'[stock_qty])` ) compared with `Total Medicine Sale QTY` ( **DAX** `SUM('medicine patient'[qty])` ).
 - **Result:** 4,030 units in stock, 3,928 units dispensed across 517 dispensing records (May to Oct 2023). Monthly dispensing peaked in **June 2023 (839 units)**.
 - **Insight:** for **8 of 15 medicines**, dispensed quantity is higher than the stock recorded. The biggest gaps are **Insulin (253 dispensed vs. 100 in stock)**, **Diazepam (300 vs. 150)** and **Ceftriaxone (200 vs. 120)**. Paracetamol, Ibuprofen and Omeprazole have the most unused stock.
 
 ### 7. Appointments and Tests
+<p align="left">
+  <img src="https://github.com/iqbal-data/hospital-management-analysis-dashboard-powerbi/blob/main/Images/appointment_slicer.png" alt="Bank Loan KPI Summary" width="200">
+  <img src="https://github.com/iqbal-data/hospital-management-analysis-dashboard-powerbi/blob/main/Images/sugery%2Ctest.png" width="200" alt="Discharge Percentage" />
+</p>
+
 - **Result:** 35 appointments (30 completed, 5 scheduled follow-ups with fees still *Pending*). All 30 lab tests are completed, with **26 abnormal** and 4 normal results.
 - **Insight:** the high share of abnormal results suggests the dataset reflects a sicker, admitted patient group, so follow-up care planning matters.
+- Appointment In Doctor , Surgery In Hospital . 
 
 ### 8. Staff and Salary
 - **Result:** 20 staff (15 nurses, 5 ward boys), total salary **794,000**. Nurses average **44,133** and ward boys **26,400**. Shifts: 10 morning, 5 evening, 5 night.
 - **Insight:** half of the staff work the morning shift, so evening and night cover is thinner.
 
+### 9. Other Important KPIs
+<p align="left">
+  <img src="https://github.com/iqbal-data/hospital-management-analysis-dashboard-powerbi/blob/main/Images/patient_info.png" width="310" alt="Patient Count" />
+  <img src="https://github.com/iqbal-data/hospital-management-analysis-dashboard-powerbi/blob/main/Images/doctor_appointment.png" width="350" alt="Discharge Percentage" />
+</p>
+
+- **Patient Info:** Show all About Patient age , admission , discharged , cure , test etc
+- **Doctor Appointment:** Show Doctor Past and Upcoming Appointments
+  
 ---
 
 ## 💡 Key Insights
@@ -283,7 +302,6 @@ RETURN amt * DIVIDE ( rate, 100 )`
 - **Icons driven by image URLs** for status columns required measure-based logic (`IF Completed → check icon`).
 - **Building a dynamic commission calculator** with `GENERATESERIES` (0 to 100% and 100 to 100,000) and `SELECTEDVALUE`.
 - **Auto date/time tables** created many hidden date tables, increasing model size.
-- **Hard-coded file paths** (`E:\...`) in Power Query made the file harder to share and refresh on another computer.
 
 ---
 
@@ -295,16 +313,10 @@ RETURN amt * DIVIDE ( rate, 100 )`
 3. **Plan Private-room capacity.** With 100% occupancy, consider converting some free General beds or adding Private rooms.
 4. **Review ICU utilisation.** Four ICU beds are free, so check whether demand is genuinely low or patients are being routed elsewhere.
 5. **Diversify revenue.** Because surgery is 60% of billing, grow outpatient services, diagnostics and preventive packages.
-6. **Strengthen insurance follow-up** with faster claim processing and tracking of pending claims.
-7. **Target the 46 to 60 age group** with health check-up and chronic-care programmes.
-8. **Collect a rating from every discharged patient** with an automatic feedback reminder, and review low scores in Gastroenterology, Nephrology and Urology.
-9. **Balance staff shifts.** Add evening and night nurses, since 50% of staff are on the morning shift.
-10. **Set a clear discount policy.** Discounts total 13,300 (1.9%); keep tracking them by department.
-
-**For the dashboard**
-- Add a proper relationship between the `Calender` table and the date columns, then add month-over-month trend lines.
-- Add alert cards (low stock, high occupancy, unrated discharges).
-- Add tooltips and drill-through pages for departments and doctors.
+6. **Target the 46 to 60 age group** with health check-up and chronic-care programmes.
+7. **Collect a rating from every discharged patient** with an automatic feedback reminder, and review low scores in Gastroenterology, Nephrology and Urology.
+8. **Balance staff shifts.** Add evening and night nurses, since 50% of staff are on the morning shift.
+9. **Set a clear discount policy.** Discounts total 13,300 (1.9%); keep tracking them by department.
 
 ---
 
@@ -319,12 +331,6 @@ By acting on the recommendations (restocking, capacity planning, revenue diversi
 ## ⬇️ How to Download and Use Project
 
 1. **Clone or download** this repository
-
-   ```bash
-   git clone https://github.com/<your-username>/<your-repo-name>.git
-   ```
-
-   Or click **Code → Download ZIP** on GitHub and extract it.
 
 2. **Install Power BI Desktop** (free) from the [Microsoft Store](https://www.microsoft.com/store/apps/9NTXR16HNW1T) or the Power BI website. Use a **recent version**, because this file was saved with a late-2026 release and older versions may not open it.
 
@@ -343,18 +349,19 @@ By acting on the recommendations (restocking, capacity planning, revenue diversi
 
 ---
 
-## 👤 About Me
+## 👋 About Me
 
-Hi, I'm **[Your Name]**, an aspiring **Data Analyst** who enjoys turning raw data into clear, useful stories.
+Hi, I'm **Iqbal Danish**, an aspiring **Data Analyst** passionate about turning raw data into clear, decision-ready insights.
 
-- 🛠️ **Skills:** Power BI, DAX, Power Query, SQL, Excel, Python *(edit to match your skills)*
-- 🎯 **Interests:** healthcare analytics, business intelligence, dashboard design
-- 🌱 **Currently:** building portfolio projects and looking for a Data Analyst opportunity
+- 🎓 **Background:** Currently pursuing a Bachelor of Business Administration (BBA)
+- 🛠️ **Skills:** Excel, Statistics, Power BI, Python, SQL, and Interactive Dashboard Creation
+- 💼 **Interests:** Data Analytics, Business Intelligence, Data Storytelling, and Retail/E-commerce Operations
+- 🎯 **Currently:** Looking for a **Data Analyst** role.
 
-📫 **Let's connect**
+**Let's connect**
 
-- LinkedIn: [your-linkedin-url]
-- GitHub: [your-github-url]
-- Email: [your-email]
+- 💼 LinkedIn: _[your-linkedin-url]_
+- 🐙 GitHub: _[your-github-url]_
+- 📧 Email: _[your-email]_
 
-⭐ If you found this project useful, please give the repository a star!
+⭐ *If you found this project helpful, please consider giving the repository a star!*
