@@ -350,10 +350,10 @@ By acting on the recommendations (restocking, capacity planning, revenue diversi
 ### Repository structure
 ```
 
-├── images/                    # Dashboard screenshots
-├── Raw_data/                  # Dashboard Tables and data
-├── Customer Analytics.pbix    # Dataset, data model, pivot tables, and dashboards
-└── README.md                  # Project documentation
+├── images/                         # Dashboard screenshots
+├── Raw_data/                         # Dashboard Tables and data
+├── Hospital Analysis Dashboard.pbix    # Dashboards
+└── README.md                       # Project documentation
 ```
 
 ---
